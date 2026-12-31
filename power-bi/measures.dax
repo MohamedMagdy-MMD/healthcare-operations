@@ -1,0 +1,12 @@
+// Reference expressions; create as individual model measures if absent.
+Total Encounters = COUNTROWS(fact_encounters)
+Unique Patients = DISTINCTCOUNT(fact_encounters[patient_id])
+Total Hospital Days = SUM(fact_encounters[length_of_stay])
+Average LOS = AVERAGE(fact_encounters[length_of_stay])
+Eligible Encounters = SUMX(fact_encounters, INT(fact_encounters[readmission_eligible_flag]))
+Eligible Readmissions 30D = SUMX(fact_encounters, INT(fact_encounters[readmission_eligible_flag]) * INT(fact_encounters[readmitted_30d_flag]))
+Eligible 30D Readmission Rate = DIVIDE([Eligible Readmissions 30D], [Eligible Encounters])
+Readmission Target = SELECTEDVALUE('Param Target'[Target Rate], 0.10)
+Target Maximum Readmissions = INT([Eligible Encounters] * [Readmission Target])
+Required Readmission Reduction = MAX(0, [Eligible Readmissions 30D] - [Target Maximum Readmissions])
+Required Relative Reduction = DIVIDE([Required Readmission Reduction], [Eligible Readmissions 30D])
