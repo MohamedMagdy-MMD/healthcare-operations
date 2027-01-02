@@ -15,13 +15,9 @@
 
 Use prior utilization to estimate follow-up workload and plan discharge support capacity. Monitor eligible encounters and return rates together. The association does not establish which returns were preventable.
 
-## Dataset & resources
+## Dataset
 
-[Find matching data on Kaggle](https://www.kaggle.com/datasets/brandao/diabetes) · [Power BI layout](power-bi/report-pbir.zip)
-
-Use `diabetic_data.csv` and the accompanying documentation for the 1999–2008 cohort. Apply encounter eligibility before comparing with the 99,343 eligible encounters in the report.
-
-Select **Download** on Kaggle. Sign-in may be required. This listing is a reference for reproduction. The exact original download version is unconfirmed.
+Diabetes 130 US Hospitals (1999–2008) · [Download on Kaggle](https://www.kaggle.com/datasets/brandao/diabetes)
 
 ---
 
